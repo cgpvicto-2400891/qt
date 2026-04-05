@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apprendre Qt - CRUD MVC de A à Z</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Apprendre Qt Framework</h1>
+        <p>Guide complet pour créer une application CRUD Desktop avec le pattern MVC</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" data-section="intro">Introduction</button>
+        <button class="nav-btn" data-section="composants">Composants Qt</button>
+        <button class="nav-btn" data-section="layout">Layouts</button>
+        <button class="nav-btn" data-section="mvc">MVC</button>
+        <button class="nav-btn" data-section="view">Créer la Vue</button>
+        <button class="nav-btn" data-section="model">Le Modèle</button>
+        <button class="nav-btn" data-section="controller">Le Contrôleur</button>
+        <button class="nav-btn" data-section="crud">CRUD Complet</button>
+        <button class="nav-btn" data-section="style">Styles CSS</button>
+        <button class="nav-btn" data-section="demo">Démo</button>
+    </nav>
+
+    <main>
+        <!-- Introduction -->
+        <section id="intro" class="content-section active">
+            <h2>Bienvenue !</h2>
+            <p>Ce guide vous apprendra à créer une <strong>application Desktop CRUD</strong> avec <strong>Qt6</strong> et le pattern <strong>MVC</strong>.</p>
+            
+            <h3>Ce que vous allez apprendre :</h3>
+            <ul>
+                <li>Tous les composants Qt de base (boutons, champs, listes...)</li>
+                <li>Comment organiser les composants avec les Layouts</li>
+                <li>Le pattern MVC et comment l'appliquer</li>
+                <li>Créer des formulaires et afficher des données</li>
+                <li>Styler votre application</li>
+                <li>Les 4 opérations CRUD : Create, Read, Update, Delete</li>
+            </ul>
+
+            <div class="code-block">
+                <h4>Installation de Qt6 :</h4>
+                <pre># Ubuntu/Debian
+sudo apt install qt6-base-dev qt6-tools-dev cmake build-essential
+
+# Windows : Télécharger Qt Creator depuis qt.io
+# macOS : brew install qt</pre>
+            </div>
+
+            <div class="code-block">
+                <h4>Structure du projet final :</h4>
+                <pre>mon-projet-crud/
+├── CMakeLists.txt
+├── src/
+│   ├── main.cpp
+│   ├── view/
+│   │   └── MainWindow.cpp
+│   └── controller/
+│       └── ClientController.cpp
+└── include/
+    ├── model/
+    │   ├── Client.hpp
+    │   └── Repertory.hpp
+    ├── view/
+    │   ├── MainWindow.hpp
+    │   └── ClientForm.hpp
+    └── controller/
+        └── ClientController.hpp</pre>
+            </div>
+        </section>
+
+        <!-- Composants Qt -->
+        <section id="composants" class="content-section">
+            <h2>Les Composants Qt de Base</h2>
+            <p>Cliquez sur un composant pour voir des exemples détaillés d'utilisation.</p>
+
+            <div class="component-grid">
+                <div class="component-card" onclick="openModal('qpushbutton')">
+                    <h4>QPushButton</h4>
+                    <p>Bouton cliquable</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+
+                <div class="component-card" onclick="openModal('qlineedit')">
+                    <h4>QLineEdit</h4>
+                    <p>Champ de texte sur une ligne</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+
+                <div class="component-card" onclick="openModal('qtextedit')">
+                    <h4>QTextEdit</h4>
+                    <p>Zone de texte multi-lignes</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+
+                <div class="component-card" onclick="openModal('qcombobox')">
+                    <h4>QComboBox</h4>
+                    <p>Liste déroulante</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+
+                <div class="component-card" onclick="openModal('qlistwidget')">
+                    <h4>QListWidget</h4>
+                    <p>Liste avec scroll</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+
+                <div class="component-card" onclick="openModal('qtablewidget')">
+                    <h4>QTableWidget</h4>
+                    <p>Tableau de données</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+
+                <div class="component-card" onclick="openModal('qlabel')">
+                    <h4>QLabel</h4>
+                    <p>Texte non éditable</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+
+                <div class="component-card" onclick="openModal('qdateedit')">
+                    <h4>QDateEdit</h4>
+                    <p>Sélecteur de date</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+
+                <div class="component-card" onclick="openModal('qspinbox')">
+                    <h4>QSpinBox</h4>
+                    <p>Champ numérique</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+
+                <div class="component-card" onclick="openModal('qcheckbox')">
+                    <h4>QCheckBox</h4>
+                    <p>Case à cocher</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+
+                <div class="component-card" onclick="openModal('qmessagebox')">
+                    <h4>QMessageBox</h4>
+                    <p>Boîte de dialogue</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+
+                <div class="component-card" onclick="openModal('qgroupbox')">
+                    <h4>QGroupBox</h4>
+                    <p>Groupe avec titre</p>
+                    <span class="click-hint">Cliquez pour voir les exemples →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layouts -->
+        <section id="layout" class="content-section">
+            <h2>Les Layouts - Organiser l'Interface</h2>
+            <p>Les layouts permettent d'organiser automatiquement les widgets dans la fenêtre.</p>
+
+            <div class="layout-diagram">
+                <div class="layout-box">
+                    <h4>QVBoxLayout</h4>
+                    <div class="layout-visual vbox">
+                        <div class="layout-item">Widget 1</div>
+                        <div class="layout-item">Widget 2</div>
+                        <div class="layout-item">Widget 3</div>
+                    </div>
+                    <p>Disposition <strong>verticale</strong> (colonne)</p>
+                </div>
+
+                <div class="layout-box">
+                    <h4>QHBoxLayout</h4>
+                    <div class="layout-visual hbox">
+                        <div class="layout-item">1</div>
+                        <div class="layout-item">2</div>
+                        <div class="layout-item">3</div>
+                    </div>
+                    <p>Disposition <strong>horizontale</strong> (ligne)</p>
+                </div>
+
+                <div class="layout-box">
+                    <h4>QGridLayout</h4>
+                    <div class="layout-visual grid">
+                        <div class="layout-item">1,1</div>
+                        <div class="layout-item">1,2</div>
+                        <div class="layout-item">2,1</div>
+                        <div class="layout-item">2,2</div>
+                    </div>
+                    <p>Disposition en <strong>grille</strong> (lignes x colonnes)</p>
+                </div>
+
+                <div class="layout-box">
+                    <h4>QFormLayout</h4>
+                    <div class="layout-visual form">
+                        <div><span>Nom:</span> [________]</div>
+                        <div><span>Prénom:</span> [________]</div>
+                    </div>
+                    <p><strong>Formulaire</strong> (label + champ)</p>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <h4>Exemple QVBoxLayout :</h4>
+                <pre>// Créer un layout vertical
+QVBoxLayout* mainLayout = new QVBoxLayout;
+
+// Ajouter des widgets
+mainLayout->addWidget(new QLabel("Bienvenue"));
+mainLayout->addWidget(new QLineEdit);
+mainLayout->addWidget(new QPushButton("Valider"));
+
+// Ajouter un espacement
+mainLayout->addSpacing(20);
+
+// Ajouter un widget qui prend tout l'espace restant
+mainLayout->addWidget(widgetFlexible, 1); // stretch factor = 1
+
+// Appliquer au widget central
+centralWidget->setLayout(mainLayout);</pre>
+            </div>
+
+            <div class="code-block">
+                <h4>Exemple QHBoxLayout :</h4>
+                <pre>// Layout horizontal pour les boutons
+QHBoxLayout* buttonLayout = new QHBoxLayout;
+
+QPushButton* btnSave = new QPushButton("Sauvegarder");
+QPushButton* btnCancel = new QPushButton("Annuler");
+
+buttonLayout->addWidget(btnSave);
+buttonLayout->addWidget(btnCancel);
+buttonLayout->addStretch(); // Pousse les boutons à gauche
+
+// Appliquer au parent
+parentLayout->addLayout(buttonLayout);</pre>
+            </div>
+
+            <div class="code-block">
+                <h4>Exemple QGridLayout :</h4>
+                <pre>QGridLayout* grid = new QGridLayout;
+
+grid->addWidget(new QLabel("Nom:"), 0, 0);      // ligne 0, colonne 0
+grid->addWidget(new QLineEdit, 0, 1);            // ligne 0, colonne 1
+grid->addWidget(new QLabel("Prénom:"), 1, 0);   // ligne 1, colonne 0
+grid->addWidget(new QLineEdit, 1, 1);            // ligne 1, colonne 1
+
+// Span sur 2 colonnes pour le bouton
+grid->addWidget(new QPushButton("Valider"), 2, 0, 1, 2);</pre>
+            </div>
+
+            <div class="code-block">
+                <h4>Exemple QFormLayout :</h4>
+                <pre>QFormLayout* form = new QFormLayout;
+
+form->addRow("Nom :", new QLineEdit);
+form->addRow("Email :", new QLineEdit);
+form->addRow("Téléphone :", new QLineEdit);
+form->addRow("Date :", new QDateEdit);</pre>
+            </div>
+        </section>
+
+        <!-- MVC -->
+        <section id="mvc" class="content-section">
+            <h2>Le Pattern MVC</h2>
+            <p>MVC sépare votre application en 3 parties distinctes pour une meilleure organisation.</p>
+
+            <div class="mvc-diagram">
+                <div class="mvc-box model">
+                    <h3>MODEL</h3>
+                    <p>Les DONNÉES</p>
+                    <small>Client.hpp</small>
+                    <small>Repertory.hpp</small>
+                </div>
+                <div class="mvc-box view">
+                    <h3>VIEW</h3>
+                    <p>L'INTERFACE</p>
+                    <small>MainWindow.hpp</small>
+                    <small>MainWindow.cpp</small>
+                </div>
+                <div class="mvc-box controller">
+                    <h3>CONTROLLER</h3>
+                    <p>LA LOGIQUE</p>
+                    <small>ClientController.hpp</small>
+                    <small>ClientController.cpp</small>
+                </div>
+            </div>
+
+            <div class="explanation">
+                <h4>Flux de données MVC :</h4>
+                <ol>
+                    <li><strong>Utilisateur</strong> interagit avec la <strong>Vue</strong> (clique sur un bouton)</li>
+                    <li>La <strong>Vue</strong> émet un <strong>Signal</strong></li>
+                    <li>Le <strong>Contrôleur</strong> reçoit le signal via un <strong>Slot</strong></li>
+                    <li>Le <strong>Contrôleur</strong> lit/modifie le <strong>Modèle</strong></li>
+                    <li>Le <strong>Contrôleur</strong> met à jour la <strong>Vue</strong></li>
+                </ol>
+            </div>
+
+            <div class="code-block">
+                <h4>Communication MVC :</h4>
+                <pre>// Dans ClientController.cpp
+ClientController::ClientController(Client* modele, MainWindow* vue) 
+    : m_modele(modele), m_vue(vue) {
+    
+    // Connecter les signaux de la VUE aux slots du CONTRÔLEUR
+    connect(m_vue, &MainWindow::signalAjouter, 
+            this, &ClientController::slotAjouterClient);
+    
+    connect(m_vue, &MainWindow::signalSupprimer, 
+            this, &ClientController::slotSupprimerClient);
+}
+
+// Slot qui reçoit l'événement de la Vue
+void ClientController::slotAjouterClient() {
+    // Lire les données de la Vue
+    QString nom = m_vue->getNom();
+    QString prenom = m_vue->getPrenom();
+    
+    // Modifier le Modèle
+    m_modele->setNom(nom.toStdString());
+    
+    // Mettre à jour la Vue
+    m_vue->afficherClients();
+}</pre>
+            </div>
+        </section>
+
+        <!-- View -->
+        <section id="view" class="content-section">
+            <h2>Créer la Vue (Interface Graphique)</h2>
+            <p>La Vue affiche les données et capture les actions de l'utilisateur.</p>
+
+            <div class="code-block">
+                <h4>MainWindow.hpp - Déclaration :</h4>
+                <pre>#pragma once
+#include &lt;QMainWindow&gt;
+#include &lt;QLineEdit&gt;
+#include &lt;QPushButton&gt;
+#include &lt;QComboBox&gt;
+#include &lt;QTableWidget&gt;
+#include &lt;QLabel&gt;
+
+// IMPORTANT: Q_OBJECT est nécessaire pour les signaux/slots
+class MainWindow : public QMainWindow {
+    Q_OBJECT
+
+public:
+    explicit MainWindow(QWidget *parent = nullptr);
+    
+    // Getters - Récupérer les valeurs des champs
+    QString getNom() const;
+    QString getPrenom() const;
+    QDate getDateNaissance() const;
+    int getClientSelectionne() const;
+    
+    // Méthodes pour mettre à jour l'affichage
+    void setNom(const QString& nom);
+    void setPrenom(const QString& prenom);
+    void setDateNaissance(const QDate& date);
+    
+    void remplirListeClients(const QStringList& noms);
+    void afficherClientsDansTable(const QVector&lt;QStringList&gt;& donnees);
+    void viderFormulaire();
+    
+    void afficherMessage(const QString& message);
+    void afficherErreur(const QString& message);
+
+// SIGNALS - Émettent des événements
+signals:
+    void signalAjouter();           // Quand on clique sur "Ajouter"
+    void signalModifier();          // Quand on clique sur "Modifier"
+    void signalSupprimer();         // Quand on clique sur "Supprimer"
+    void signalChangementSelection(); // Quand on sélectionne un client
+
+private:
+    // === FORMULAIRE ===
+    QLineEdit*   m_editNom;
+    QLineEdit*   m_editPrenom;
+    QDateEdit*   m_editDate;
+    
+    // === LISTE/SÉLECTION ===
+    QComboBox*   m_comboClients;    // Liste déroulante des clients
+    QTableWidget* m_tableClients;   // Tableau pour afficher tous les clients
+    
+    // === BOUTONS ===
+    QPushButton* m_btnAjouter;
+    QPushButton* m_btnModifier;
+    QPushButton* m_btnSupprimer;
+    QPushButton* m_btnVider;
+    
+    // === LABELS ===
+    QLabel*      m_labelStatus;
+    
+    void setupUI();
+};</pre>
+            </div>
+
+            <div class="code-block">
+                <h4>MainWindow.cpp - Implémentation complète :</h4>
+                <pre>#include "view/MainWindow.hpp"
+#include &lt;QVBoxLayout&gt;
+#include &lt;QHBoxLayout&gt;
+#include &lt;QFormLayout&gt;
+#include &lt;QGroupBox&gt;
+#include &lt;QHeaderView&gt;
+#include &lt;QMessageBox&gt;
+
+MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
+    setupUI();
+}
+
+void MainWindow::setupUI() {
+    QWidget* central = new QWidget(this);
+    QVBoxLayout* mainLayout = new QVBoxLayout(central);
+    mainLayout->setSpacing(15);
+    mainLayout->setContentsMargins(20, 20, 20, 20);
+
+    // === GROUPE 1: FORMULAIRE ===
+    QGroupBox* groupForm = new QGroupBox("Informations du Client");
+    QFormLayout* formLayout = new QFormLayout;
+
+    m_editNom = new QLineEdit;
+    m_editNom->setPlaceholderText("Entrez le nom");
+    
+    m_editPrenom = new QLineEdit;
+    m_editPrenom->setPlaceholderText("Entrez le prénom");
+    
+    m_editDate = new QDateEdit;
+    m_editDate->setDate(QDate::currentDate());
+    m_editDate->setCalendarPopup(true);
+
+    formLayout->addRow("Nom :", m_editNom);
+    formLayout->addRow("Prénom :", m_editPrenom);
+    formLayout->addRow("Date de naissance :", m_editDate);
+    groupForm->setLayout(formLayout);
+
+    // === GROUPE 2: SÉLECTION ===
+    QGroupBox* groupSelect = new QGroupBox("Sélectionner un Client");
+    QVBoxLayout* selectLayout = new QVBoxLayout;
+
+    m_comboClients = new QComboBox;
+    m_comboClients->setPlaceholderText("-- Choisir un client --");
+    connect(m_comboClients, &QComboBox::currentIndexChanged,
+            this, &MainWindow::signalChangementSelection);
+
+    selectLayout->addWidget(m_comboClients);
+    groupSelect->setLayout(selectLayout);
+
+    // === GROUPE 3: TABLEAU ===
+    QGroupBox* groupTable = new QGroupBox("Liste des Clients");
+    QVBoxLayout* tableLayout = new QVBoxLayout;
+
+    m_tableClients = new QTableWidget;
+    m_tableClients->setColumnCount(3);
+    m_tableClients->setHorizontalHeaderLabels({"Nom", "Prénom", "Date"});
+    m_tableClients->horizontalHeader()->setStretchLastSection(true);
+    m_tableClients->setSelectionBehavior(QAbstractItemView::SelectRows);
+    m_tableClients->setEditTriggers(QAbstractItemView::NoEditTriggers);
+
+    tableLayout->addWidget(m_tableClients);
+    groupTable->setLayout(tableLayout);
+
+    // === BOUTONS ===
+    QHBoxLayout* buttonLayout = new QHBoxLayout;
+
+    m_btnAjouter = new QPushButton("AJOUTER");
+    connect(m_btnAjouter, &QPushButton::clicked, this, &MainWindow::signalAjouter);
+
+    m_btnModifier = new QPushButton("MODIFIER");
+    connect(m_btnModifier, &QPushButton::clicked, this, &MainWindow::signalModifier);
+
+    m_btnSupprimer = new QPushButton("SUPPRIMER");
+    connect(m_btnSupprimer, &QPushButton::clicked, this, &MainWindow::signalSupprimer);
+
+    m_btnVider = new QPushButton("VIDER");
+    connect(m_btnVider, &QPushButton::clicked, this, &MainWindow::slotViderFormulaire);
+
+    buttonLayout->addWidget(m_btnAjouter);
+    buttonLayout->addWidget(m_btnModifier);
+    buttonLayout->addWidget(m_btnSupprimer);
+    buttonLayout->addWidget(m_btnVider);
+    buttonLayout->addStretch();
+
+    m_labelStatus = new QLabel("Prêt");
+    m_labelStatus->setAlignment(Qt::AlignCenter);
+
+    mainLayout->addWidget(groupForm);
+    mainLayout->addWidget(groupSelect);
+    mainLayout->addWidget(groupTable);
+    mainLayout->addLayout(buttonLayout);
+    mainLayout->addWidget(m_labelStatus);
+
+    setCentralWidget(central);
+    setWindowTitle("CRUD Client MVC - Qt");
+    resize(700, 600);
+}
+
+// === GETTERS ===
+QString MainWindow::getNom() const { return m_editNom->text(); }
+QString MainWindow::getPrenom() const { return m_editPrenom->text(); }
+QDate MainWindow::getDateNaissance() const { return m_editDate->date(); }
+int MainWindow::getClientSelectionne() const { return m_comboClients->currentIndex(); }
+
+// === SETTERS ===
+void MainWindow::setNom(const QString& nom) { m_editNom->setText(nom); }
+void MainWindow::setPrenom(const QString& prenom) { m_editPrenom->setText(prenom); }
+void MainWindow::setDateNaissance(const QDate& date) { m_editDate->setDate(date); }
+
+// === AFFICHAGE ===
+void MainWindow::remplirListeClients(const QStringList& noms) {
+    m_comboClients->clear();
+    m_comboClients->addItems(noms);
+}
+
+void MainWindow::afficherClientsDansTable(const QVector&lt;QStringList&gt;& donnees) {
+    m_tableClients->setRowCount(donnees.size());
+    for (int i = 0; i &lt; donnees.size(); ++i) {
+        for (int j = 0; j &lt; donnees[i].size(); ++j) {
+            m_tableClients->setItem(i, j, new QTableWidgetItem(donnees[i][j]));
+        }
+    }
+}
+
+void MainWindow::viderFormulaire() {
+    m_editNom->clear();
+    m_editPrenom->clear();
+    m_editDate->setDate(QDate::currentDate());
+    m_comboClients->setCurrentIndex(-1);
+}
+
+void MainWindow::afficherMessage(const QString& message) {
+    m_labelStatus->setText(message);
+    m_labelStatus->setStyleSheet("color: green;");
+}
+
+void MainWindow::afficherErreur(const QString& message) {
+    QMessageBox::warning(this, "Erreur", message);
+}</pre>
+            </div>
+        </section>
+
+        <!-- Model -->
+        <section id="model" class="content-section">
+            <h2>Le Modèle (Données)</h2>
+            <p>Le Modèle stocke les données. Ici on utilise un tableau en mémoire.</p>
+
+            <div class="code-block">
+                <h4>Client.hpp - Un client :</h4>
+                <pre>#pragma once
+#include &lt;string&gt;
+
+struct DateNaissance {
+    int jour;
+    int mois;
+    int annee;
+};
+
+class Client {
+public:
+    Client() : m_id(-1), m_nom(""), m_prenom(""), m_date({1, 1, 2000}) {}
+    Client(int id, const std::string& nom, const std::string& prenom, DateNaissance date)
+        : m_id(id), m_nom(nom), m_prenom(prenom), m_date(date) {}
+
+    // Getters
+    int getId() const { return m_id; }
+    std::string getNom() const { return m_nom; }
+    std::string getPrenom() const { return m_prenom; }
+    DateNaissance getDate() const { return m_date; }
+
+    // Setters
+    void setId(int id) { m_id = id; }
+    void setNom(const std::string& nom) { m_nom = nom; }
+    void setPrenom(const std::string& prenom) { m_prenom = prenom; }
+    void setDate(DateNaissance date) { m_date = date; }
+
+private:
+    int m_id;
+    std::string m_nom;
+    std::string m_prenom;
+    DateNaissance m_date;
+};</pre>
+            </div>
+
+            <div class="code-block">
+                <h4>Repertory.hpp - Gestionnaire de clients :</h4>
+                <pre>#pragma once
+#include &lt;QVector&gt;
+#include &lt;QString&gt;
+#include &lt;QStringList&gt;
+#include "Client.hpp"
+
+class Repertory {
+public:
+    Repertory() : m_nextId(0) {}
+
+    // CREATE
+    void ajouter(Client* client) {
+        client->setId(m_nextId++);
+        m_clients.append(client);
+    }
+
+    // READ
+    Client* getClient(int id) const {
+        for (Client* c : m_clients) {
+            if (c->getId() == id) return c;
+        }
+        return nullptr;
+    }
+
+    Client* getClientParIndex(int index) const {
+        if (index >= 0 && index &lt; m_clients.size()) {
+            return m_clients[index];
+        }
+        return nullptr;
+    }
+
+    QVector&lt;Client*&gt; getTousLesClients() const { return m_clients; }
+
+    QStringList getNomsClients() const {
+        QStringList noms;
+        for (Client* c : m_clients) {
+            noms.append(QString::fromStdString(c->getPrenom() + " " + c->getNom()));
+        }
+        return noms;
+    }
+
+    int taille() const { return m_clients.size(); }
+
+    // UPDATE
+    bool modifier(int id, const std::string& nom, const std::string& prenom, DateNaissance date) {
+        Client* client = getClient(id);
+        if (client) {
+            client->setNom(nom);
+            client->setPrenom(prenom);
+            client->setDate(date);
+            return true;
+        }
+        return false;
+    }
+
+    // DELETE
+    bool supprimer(int id) {
+        for (int i = 0; i &lt; m_clients.size(); ++i) {
+            if (m_clients[i]->getId() == id) {
+                delete m_clients[i];
+                m_clients.removeAt(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void vider() { qDeleteAll(m_clients); m_clients.clear(); m_nextId = 0; }
+    ~Repertory() { vider(); }
+
+private:
+    QVector&lt;Client*&gt; m_clients;
+    int m_nextId;
+};</pre>
+            </div>
+        </section>
+
+        <!-- Controller -->
+        <section id="controller" class="content-section">
+            <h2>Le Contrôleur (Logique)</h2>
+            <p>Le Contrôleur fait le lien entre la Vue et le Modèle.</p>
+
+            <div class="code-block">
+                <h4>ClientController.hpp :</h4>
+                <pre>#pragma once
+#include &lt;QObject&gt;
+#include "model/Client.hpp"
+#include "model/Repertory.hpp"
+#include "view/MainWindow.hpp"
+
+class ClientController : public QObject {
+    Q_OBJECT
+
+public:
+    ClientController(Repertory* modele, MainWindow* vue);
+
+private slots:
+    void slotAjouterClient();
+    void slotModifierClient();
+    void slotSupprimerClient();
+    void slotChangementSelection();
+
+private:
+    void rafraichirAffichage();
+    QStringList clientVersQStringList(Client* c) const;
+    QVector&lt;QStringList&gt; tousLesClientsVersQStringList() const;
+
+    Repertory* m_modele;
+    MainWindow* m_vue;
+};</pre>
+            </div>
+
+            <div class="code-block">
+                <h4>ClientController.cpp :</h4>
+                <pre>#include "controller/ClientController.hpp"
+#include &lt;QMessageBox&gt;
+
+ClientController::ClientController(Repertory* modele, MainWindow* vue)
+    : m_modele(modele), m_vue(vue) {
+    
+    connect(m_vue, &MainWindow::signalAjouter, 
+            this, &ClientController::slotAjouterClient);
+    connect(m_vue, &MainWindow::signalModifier, 
+            this, &ClientController::slotModifierClient);
+    connect(m_vue, &MainWindow::signalSupprimer, 
+            this, &ClientController::slotSupprimerClient);
+    connect(m_vue, &MainWindow::signalChangementSelection,
+            this, &ClientController::slotChangementSelection);
+    
+    rafraichirAffichage();
+}
+
+void ClientController::slotAjouterClient() {
+    QString nom = m_vue->getNom();
+    QString prenom = m_vue->getPrenom();
+    QDate dateQt = m_vue->getDateNaissance();
+
+    if (nom.isEmpty() || prenom.isEmpty()) {
+        m_vue->afficherErreur("Le nom et le prénom sont obligatoires!");
+        return;
+    }
+
+    DateNaissance date = {dateQt.day(), dateQt.month(), dateQt.year()};
+    Client* nouveauClient = new Client(0, nom.toStdString(), prenom.toStdString(), date);
+    m_modele->ajouter(nouveauClient);
+
+    m_vue->afficherMessage("Client ajouté avec succès!");
+    m_vue->viderFormulaire();
+    rafraichirAffichage();
+}
+
+void ClientController::slotModifierClient() {
+    int index = m_vue->getClientSelectionne();
+    if (index &lt; 0) {
+        m_vue->afficherErreur("Sélectionnez d'abord un client!");
+        return;
+    }
+
+    QString nom = m_vue->getNom();
+    QString prenom = m_vue->getPrenom();
+    QDate dateQt = m_vue->getDateNaissance();
+
+    Client* client = m_modele->getClientParIndex(index);
+    if (client) {
+        DateNaissance date = {dateQt.day(), dateQt.month(), dateQt.year()};
+        m_modele->modifier(client->getId(), nom.toStdString(), prenom.toStdString(), date);
+        m_vue->afficherMessage("Client modifié!");
+        m_vue->viderFormulaire();
+        rafraichirAffichage();
+    }
+}
+
+void ClientController::slotSupprimerClient() {
+    int index = m_vue->getClientSelectionne();
+    if (index &lt; 0) {
+        m_vue->afficherErreur("Sélectionnez un client!");
+        return;
+    }
+
+    QMessageBox::StandardButton reply = QMessageBox::question(
+        m_vue, "Confirmation", "Supprimer ce client?",
+        QMessageBox::Yes | QMessageBox::No);
+
+    if (reply == QMessageBox::Yes) {
+        Client* client = m_modele->getClientParIndex(index);
+        if (client) {
+            m_modele->supprimer(client->getId());
+            m_vue->afficherMessage("Client supprimé!");
+            m_vue->viderFormulaire();
+            rafraichirAffichage();
+        }
+    }
+}
+
+void ClientController::slotChangementSelection() {
+    int index = m_vue->getClientSelectionne();
+    if (index >= 0) {
+        Client* client = m_modele->getClientParIndex(index);
+        if (client) {
+            m_vue->setNom(QString::fromStdString(client->getNom()));
+            m_vue->setPrenom(QString::fromStdString(client->getPrenom()));
+            m_vue->setDateNaissance(QDate(client->getDate().annee, client->getDate().mois, client->getDate().jour));
+        }
+    }
+}
+
+void ClientController::rafraichirAffichage() {
+    m_vue->remplirListeClients(m_modele->getNomsClients());
+    m_vue->afficherClientsDansTable(tousLesClientsVersQStringList());
+}
+
+QStringList ClientController::clientVersQStringList(Client* c) const {
+    QStringList liste;
+    liste.append(QString::fromStdString(c->getNom()));
+    liste.append(QString::fromStdString(c->getPrenom()));
+    liste.append(QString("%1/%2/%3").arg(c->getDate().jour).arg(c->getDate().mois).arg(c->getDate().annee));
+    return liste;
+}
+
+QVector&lt;QStringList&gt; ClientController::tousLesClientsVersQStringList() const {
+    QVector&lt;QStringList&gt; resultat;
+    for (Client* c : m_modele->getTousLesClients()) {
+        resultat.append(clientVersQStringList(c));
+    }
+    return resultat;
+}</pre>
+            </div>
+
+            <div class="code-block">
+                <h4>main.cpp :</h4>
+                <pre>#include &lt;QApplication&gt;
+#include "model/Repertory.hpp"
+#include "view/MainWindow.hpp"
+#include "controller/ClientController.hpp"
+
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+
+    Repertory repertoire;
+    MainWindow vue;
+    vue.show();
+    ClientController controleur(&repertoire, &vue);
+
+    return app.exec();
+}</pre>
+            </div>
+        </section>
+
+        <!-- CRUD Complet -->
+        <section id="crud" class="content-section">
+            <h2>Récapitulatif CRUD Complet</h2>
+            <p>Voici le flux complet des 4 opérations CRUD avec le pattern MVC.</p>
+
+            <div class="crud-flow">
+                <div class="crud-step create">
+                    <h4>CREATE - Ajouter</h4>
+                    <ol>
+                        <li>Utilisateur remplit le formulaire</li>
+                        <li>Utilisateur clique sur "AJOUTER"</li>
+                        <li>Vue émet <code>signalAjouter()</code></li>
+                        <li>Contrôleur crée <code>new Client()</code></li>
+                        <li>Contrôleur appelle <code>repertoire.ajouter()</code></li>
+                        <li>Contrôleur rafraîchit l'affichage</li>
+                    </ol>
+                </div>
+
+                <div class="crud-step read">
+                    <h4>READ - Lire</h4>
+                    <ol>
+                        <li>Au démarrage, Contrôleur appelle <code>rafraichirAffichage()</code></li>
+                        <li>Contrôleur lit via <code>getTousLesClients()</code></li>
+                        <li>Contrôleur met à jour ComboBox et Table</li>
+                    </ol>
+                </div>
+
+                <div class="crud-step update">
+                    <h4>UPDATE - Modifier</h4>
+                    <ol>
+                        <li>Utilisateur sélectionne dans ComboBox</li>
+                        <li>Formulaire se remplit automatiquement</li>
+                        <li>Utilisateur modifie et clique "MODIFIER"</li>
+                        <li>Contrôleur appelle <code>repertoire.modifier()</code></li>
+                    </ol>
+                </div>
+
+                <div class="crud-step delete">
+                    <h4>DELETE - Supprimer</h4>
+                    <ol>
+                        <li>Utilisateur sélectionne un client</li>
+                        <li>Utilisateur clique "SUPPRIMER"</li>
+                        <li>Confirmation avec QMessageBox</li>
+                        <li>Contrôleur appelle <code>repertoire.supprimer()</code></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <h4>Compilation :</h4>
+                <pre>mkdir build && cd build
+cmake ..
+cmake --build . --parallel
+./MVC_Client</pre>
+            </div>
+
+            <div class="code-block">
+                <h4>CMakeLists.txt :</h4>
+                <pre>cmake_minimum_required(VERSION 3.16)
+project(MVC_Crud VERSION 1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
+
+add_executable(MVC_Client
+    src/main.cpp
+    src/view/MainWindow.cpp
+    src/controller/ClientController.cpp
+    include/model/Client.hpp
+    include/model/Repertory.hpp
+    include/view/MainWindow.hpp
+    include/controller/ClientController.hpp
+)
+
+target_include_directories(MVC_Client PRIVATE include)
+target_link_libraries(MVC_Client PRIVATE Qt6::Widgets)</pre>
+            </div>
+        </section>
+
+        <!-- Styles -->
+        <section id="style" class="content-section">
+            <h2>Styler l'Application</h2>
+            <p>Qt permet de styler les widgets avec des feuilles de style (QSS), similaire au CSS.</p>
+
+            <div class="code-block">
+                <h4>Styles basiques :</h4>
+                <pre>this->setStyleSheet(R"(
+    /* Style général */
+    QMainWindow { background-color: #f0f0f0; }
+    
+    /* Style des groupes */
+    QGroupBox {
+        font-weight: bold;
+        border: 2px solid #3498db;
+        border-radius: 8px;
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+    
+    QGroupBox::title { color: #2c3e50; }
+    
+    /* Style des champs */
+    QLineEdit, QDateEdit {
+        padding: 8px;
+        border: 2px solid #bdc3c7;
+        border-radius: 5px;
+    }
+    
+    QLineEdit:focus { border-color: #3498db; }
+    
+    /* Boutons */
+    QPushButton {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+    
+    QPushButton:hover { opacity: 0.9; }
+)" );</pre>
+            </div>
+
+            <div class="code-block">
+                <h4>Boutons colorés avec objectName :</h4>
+                <pre>// Définir les noms d'objets
+m_btnAjouter->setObjectName("btnAjouter");
+m_btnModifier->setObjectName("btnModifier");
+m_btnSupprimer->setObjectName("btnSupprimer");
+
+// Styles
+this->setStyleSheet(R"(
+    QPushButton#btnAjouter { background-color: #27ae60; color: white; }
+    QPushButton#btnModifier { background-color: #f39c12; color: white; }
+    QPushButton#btnSupprimer { background-color: #e74c3c; color: white; }
+)" );</pre>
+            </div>
+        </section>
+
+        <!-- Demo -->
+        <section id="demo" class="content-section">
+            <h2>Démonstration Interactive</h2>
+            <p>Testez les opérations CRUD. C'est la même logique que Qt mais en JavaScript.</p>
+
+            <div class="demo-container">
+                <div class="demo-left">
+                    <div class="form-section">
+                        <h3>Formulaire Client</h3>
+                        <div class="form-group">
+                            <label>Nom :</label>
+                            <input type="text" id="demoNom" placeholder="Entrez le nom">
+                        </div>
+                        <div class="form-group">
+                            <label>Prénom :</label>
+                            <input type="text" id="demoPrenom" placeholder="Entrez le prénom">
+                        </div>
+                        <div class="form-group">
+                            <label>Date de naissance :</label>
+                            <input type="date" id="demoDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Sélectionner :</label>
+                            <select id="demoSelect">
+                                <option value="">-- Choisir un client --</option>
+                            </select>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button class="btn-create" onclick="demoCreate()">CREATE</button>
+                            <button class="btn-update" onclick="demoUpdate()">UPDATE</button>
+                            <button class="btn-delete" onclick="demoDelete()">DELETE</button>
+                            <button class="btn-clear" onclick="demoClear()">CLEAR</button>
+                        </div>
+                    </div>
+
+                    <div class="list-section">
+                        <h3>Liste des Clients (<span id="demoCount">0</span>)</h3>
+                        <table id="demoTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nom</th>
+                                    <th>Prénom</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="demoTbody">
+                                <tr><td colspan="4" class="empty">Aucun client</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="log-section">
+                    <h3>Journal des Actions</h3>
+                    <ul id="demoLog"></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>ApprendreQt - Guide MVC CRUD avec Qt Framework</p>
+    </footer>
+
+    <!-- MODAL pour les composants -->
+    <div id="componentModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
